@@ -1,0 +1,382 @@
+/* ~*~ RetroBot 95 - 1990'lar web tasarimi ~*~ */
+
+body {
+    /* Klasik 90'lar mozaik arka plan (teal + noktali doku) */
+    background-color: #008080;
+    background-image:
+        repeating-linear-gradient(45deg,
+            rgba(255,255,255,0.05) 0px,
+            rgba(255,255,255,0.05) 2px,
+            transparent 2px,
+            transparent 8px);
+    font-family: "Comic Sans MS", "Trebuchet MS", cursive, sans-serif;
+    color: #000000;
+    margin: 0;
+    padding: 12px 0;
+}
+
+.top-marquee {
+    background: #000080;
+    color: #ffff00;
+    font-weight: bold;
+    padding: 4px 0;
+    border-bottom: 3px ridge #c0c0c0;
+    font-size: 13px;
+    width: 100%;
+}
+
+/* Ana cerceve - gri, kabartma kenarli klasik pencere gorunumu */
+.frame {
+    background: #c0c0c0;
+    border: 4px ridge #dfdfdf;
+    padding: 16px;
+    margin-top: 16px;
+    max-width: 640px;
+    width: 90%;
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.4);
+}
+
+.blink-title {
+    font-size: 34px;
+    margin: 4px 0;
+    color: #ff00ff;
+    text-shadow: 2px 2px 0 #000000, 4px 4px 0 #00ffff;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    background: #000080;
+    display: inline-block;
+    padding: 3px 10px;
+    margin: 4px 0 14px 0;
+    border: 2px outset #c0c0c0;
+    font-size: 14px;
+}
+
+/* Sohbet penceresi - Windows 95 program penceresi gibi */
+.chat-window {
+    width: 100%;
+    background: #c0c0c0;
+    border: 3px outset #ffffff;
+}
+
+.chat-titlebar {
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: #ffffff;
+    font-weight: bold;
+    text-align: left;
+    padding: 3px 6px;
+    font-size: 13px;
+}
+
+.win-buttons {
+    float: right;
+    font-family: monospace;
+    letter-spacing: -1px;
+}
+
+/* Mesajlarin oldugu alan */
+.messages {
+    background: #ffffff;
+    border: 2px inset #808080;
+    height: 320px;
+    overflow-y: scroll;
+    padding: 8px;
+    text-align: left;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+    font-size: 14px;
+}
+
+.msg {
+    margin: 6px 0;
+    padding: 6px 8px;
+    border: 1px dashed #808080;
+    line-height: 1.4;
+}
+
+.msg.user {
+    background: #ffffcc;
+    color: #000080;
+}
+
+.msg.bot {
+    background: #e6ffe6;
+    color: #006600;
+}
+
+.msg.error {
+    background: #ffe6e6;
+    color: #cc0000;
+    font-weight: bold;
+}
+
+.msg .typing::after {
+    content: "...";
+    animation: blink 1s steps(1) infinite;
+}
+
+/* Giris satiri */
+.input-row {
+    padding: 8px;
+    background: #c0c0c0;
+}
+
+#userInput {
+    width: 70%;
+    padding: 6px;
+    border: 2px inset #808080;
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 14px;
+}
+
+#sendBtn {
+    padding: 6px 12px;
+    border: 3px outset #ffffff;
+    background: #c0c0c0;
+    font-family: "Comic Sans MS", sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#sendBtn:active {
+    border: 3px inset #ffffff;
+}
+
+#sendBtn:disabled {
+    color: #808080;
+    cursor: wait;
+}
+
+.counter {
+    margin-top: 14px;
+    font-size: 13px;
+    color: #000080;
+}
+
+#visitorCount {
+    background: #000000;
+    color: #00ff00;
+    font-family: "Courier New", monospace;
+    padding: 1px 4px;
+    letter-spacing: 2px;
+    border: 1px solid #00ff00;
+}
+
+.footer {
+    margin-top: 10px;
+    color: #333333;
+    line-height: 1.5;
+}
+
+/* Yanip sonme efekti (eski <blink> etiketi taklidi) */
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.blink-title {
+    animation: blink-soft 1.2s steps(1) infinite;
+}
+
+@keyframes blink-soft {
+    50% { opacity: 0.7; }
+}
+
+/* Mod degistirme tusu (retro gorunum) */
+.mode-switch {
+    margin: 4px 0 14px 0;
+}
+
+#modeToggle {
+    padding: 8px 16px;
+    border: 3px outset #ffffff;
+    background: #c0c0c0;
+    font-family: "Comic Sans MS", sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    color: #000080;
+}
+
+#modeToggle:active {
+    border: 3px inset #ffffff;
+}
+
+
+/* =========================================================
+   ~ 2030 MODU ~  (body.future-mode)
+   Retro temanin ustune yazan, karanlik/neon fituristik gorunum
+   ========================================================= */
+
+body.future-mode {
+    background-color: #05060f;
+    background-image:
+        radial-gradient(circle at 20% 15%, rgba(0, 200, 255, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.20), transparent 45%),
+        linear-gradient(180deg, #05060f, #0b0f1f);
+    color: #e6f0ff;
+    font-family: "Segoe UI", "SF Pro Display", system-ui, sans-serif;
+}
+
+body.future-mode .top-marquee {
+    background: rgba(10, 14, 30, 0.6);
+    color: #6ee7ff;
+    border-bottom: 1px solid rgba(110, 231, 255, 0.35);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(110, 231, 255, 0.6);
+}
+
+body.future-mode .frame {
+    background: rgba(20, 26, 48, 0.55);
+    border: 1px solid rgba(120, 160, 255, 0.25);
+    border-radius: 20px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.future-mode .blink-title {
+    color: #ffffff;
+    background: linear-gradient(90deg, #6ee7ff, #a855f7, #6ee7ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    letter-spacing: 3px;
+    animation: none;
+    font-weight: 700;
+}
+
+body.future-mode .subtitle {
+    background: rgba(110, 231, 255, 0.08);
+    border: 1px solid rgba(110, 231, 255, 0.3);
+    border-radius: 999px;
+    padding: 5px 16px;
+}
+
+body.future-mode #subtitle {
+    color: #9fe8ff !important;
+}
+
+body.future-mode #modeToggle {
+    background: linear-gradient(90deg, #6ee7ff, #a855f7);
+    color: #05060f;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 20px rgba(110, 231, 255, 0.4);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.future-mode #modeToggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(168, 85, 247, 0.5);
+}
+
+body.future-mode #modeToggle:active {
+    border: none;
+    transform: translateY(0);
+}
+
+body.future-mode .chat-window {
+    background: rgba(12, 18, 38, 0.6);
+    border: 1px solid rgba(120, 160, 255, 0.25);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+body.future-mode .chat-titlebar {
+    background: linear-gradient(90deg, rgba(110, 231, 255, 0.18), rgba(168, 85, 247, 0.18));
+    color: #dff3ff;
+    border-bottom: 1px solid rgba(120, 160, 255, 0.25);
+    letter-spacing: 1px;
+    padding: 8px 12px;
+}
+
+body.future-mode .win-buttons {
+    display: none;
+}
+
+body.future-mode .messages {
+    background: rgba(5, 8, 20, 0.6);
+    border: none;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: #e6f0ff;
+}
+
+body.future-mode .msg {
+    border: none;
+    border-radius: 14px;
+    padding: 10px 14px;
+    max-width: 85%;
+}
+
+body.future-mode .msg.user {
+    background: linear-gradient(90deg, rgba(110, 231, 255, 0.22), rgba(110, 231, 255, 0.10));
+    color: #dff6ff;
+    margin-left: auto;
+}
+
+body.future-mode .msg.bot {
+    background: rgba(168, 85, 247, 0.15);
+    color: #f1e6ff;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+body.future-mode .msg.error {
+    background: rgba(255, 80, 80, 0.15);
+    color: #ff9d9d;
+    border: 1px solid rgba(255, 80, 80, 0.4);
+}
+
+body.future-mode .input-row {
+    background: rgba(12, 18, 38, 0.6);
+    border-top: 1px solid rgba(120, 160, 255, 0.2);
+}
+
+body.future-mode #userInput {
+    background: rgba(5, 8, 20, 0.8);
+    border: 1px solid rgba(120, 160, 255, 0.35);
+    border-radius: 999px;
+    color: #e6f0ff;
+    padding: 10px 16px;
+}
+
+body.future-mode #userInput:focus {
+    outline: none;
+    border-color: #6ee7ff;
+    box-shadow: 0 0 0 3px rgba(110, 231, 255, 0.2);
+}
+
+body.future-mode #sendBtn {
+    background: linear-gradient(90deg, #6ee7ff, #a855f7);
+    color: #05060f;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(110, 231, 255, 0.35);
+}
+
+body.future-mode .counter {
+    color: #9fb4e0;
+}
+
+body.future-mode #visitorCount {
+    background: rgba(110, 231, 255, 0.1);
+    color: #6ee7ff;
+    border: 1px solid rgba(110, 231, 255, 0.35);
+    border-radius: 6px;
+    font-family: "SF Mono", monospace;
+    text-shadow: 0 0 6px rgba(110, 231, 255, 0.6);
+}
+
+body.future-mode .footer {
+    color: #7f8fb0;
+}

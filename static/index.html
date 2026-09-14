@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>~*~ RetroBot 95 ~*~ Zaman Yolculugu Sohbet Odasi</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="retro-mode">
+    <center>
+        <!-- Ust banner / durum cubugu -->
+        <marquee id="topMarquee" behavior="alternate" scrollamount="6" class="top-marquee">
+            *** RETROBOT 95'E HOS GELDIN! *** BU SITE NETSCAPE NAVIGATOR ICIN OPTIMIZE EDILMISTIR ***
+            EN IYI GORUNUM 800x600 ***
+        </marquee>
+
+        <table class="frame" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+                <td>
+                    <h1 id="mainTitle" class="blink-title">&lt;&lt; RetroBot 95 &gt;&gt;</h1>
+                    <p class="subtitle">
+                        <font id="subtitle" color="#ffff00">1990'lardan sana selam gonderen sohbet botu!</font>
+                    </p>
+
+                    <!-- Zaman modu degistirme tusu -->
+                    <div class="mode-switch">
+                        <button id="modeToggle" type="button">&#9889; MODERNLESTIR &raquo; 2030'A GEC</button>
+                    </div>
+
+                    <!-- Sohbet penceresi -->
+                    <table class="chat-window" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                            <td class="chat-titlebar" id="chatTitle">
+                                &#128172; SOHBET.EXE
+                                <span class="win-buttons">[_] [&#9633;] [X]</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div id="messages" class="messages"></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="input-row">
+                                <input type="text" id="userInput" autocomplete="off"
+                                       placeholder="Mesajini buraya yaz...">
+                                <button id="sendBtn">GONDER &gt;&gt;</button>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Alt bilgi kismi -->
+                    <p class="counter">
+                        <span id="counterLabel">Bu siteyi <span id="visitorCount">000042</span> kisi ziyaret etti!</span>
+                    </p>
+                    <p class="footer" id="footer">
+                        &#128736; Bu site yapim asamasindadir &#128736; <br>
+                        <font size="1">Best viewed with Netscape Navigator 3.0 @ 56k modem</font><br>
+                        <font size="1">&copy; 1995 RetroBot Web Ring - Tum haklari saklidir (galiba)</font>
+                    </p>
+                </td>
+            </tr>
+        </table>
+    </center>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

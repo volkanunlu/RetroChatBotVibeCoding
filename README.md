@@ -1,47 +1,34 @@
 # RetroBot 95 🕹️
 
-1990'larda takılıp kalmış, kendini 1995 yılında sanan eğitim amaçlı bir sohbet botu.
-Google Gemini API kullanır, arayüzü 90'lar web sitelerine benzer.
+Kendini 1995'te sanan bir sohbet botu. Tek tuşla 2030'a geçip NEXUS adlı bir yapay zekâ asistanına dönüşür. Claude Code ile denediğim küçük bir vibe coding projesi.
+
+*A Turkish-speaking chatbot that believes it is 1995. One button switches it to an assistant from 2030. A small experiment built with Claude Code.*
+
+## İki mod
+
+| Mod | Kişilik | Arayüz |
+| --- | --- | --- |
+| **RetroBot (1995)** | Disket, çevirmeli internet ve Windows 95 dünyasında yaşar, sonrasını bilmez | 90'lar web sitesi |
+| **NEXUS (2030)** | Holografik ekranlardan ve kuantum işlemcilerden bahseder | Fütüristik |
+
+Kişilikler `main.py` içindeki `RETRO_PROMPT` ve `FUTURE_PROMPT` metinleriyle belirlenir.
 
 ## Teknolojiler
-- **Backend:** Python + FastAPI
-- **LLM:** Google Gemini API
-- **Frontend:** Düz HTML + CSS + JavaScript (retro 90'lar tasarımı)
 
-## Kurulum
-
-1. Bağımlılıkları kur (venv zaten hazır):
-   ```bash
-   .venv/bin/pip install -r requirements.txt
-   ```
-
-2. API anahtarını ayarla. `.env.example` dosyasını `.env` olarak kopyala ve
-   Gemini API anahtarını yaz:
-   ```bash
-   cp .env.example .env
-   ```
-   `.env` içindeki `GEMINI_API_KEY` değerini kendi anahtarınla değiştir.
+Python, FastAPI, Google Gemini API, düz HTML, CSS ve JavaScript.
 
 ## Çalıştırma
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp .env.example .env
+```
+
+`.env` içindeki `GEMINI_API_KEY` değerine kendi anahtarını yaz, sonra:
 
 ```bash
 .venv/bin/uvicorn main:app --reload
 ```
 
-Ardından tarayıcıdan aç: http://127.0.0.1:8000
-
-## Proje Yapısı
-```
-main.py            → FastAPI backend, Gemini'ye istek atar + arayüzü sunar
-requirements.txt   → Python bağımlılıkları
-.env               → API anahtarı (gizli, git'e girmez)
-static/
-  index.html       → 90'lar tarzı sohbet arayüzü
-  style.css        → Retro stil
-  script.js        → Sohbet mantığı (fetch ile /api/chat çağırır)
-```
-
-## Botun Kişiliği
-Bot `main.py` içindeki `SYSTEM_PROMPT` ile şekillenir: her zaman Türkçe konuşur,
-1995'ten sonrasını bilmez, cevaplarını dial-up internet / disket / Windows 95
-bakış açısıyla verir. Kişiliği değiştirmek için o metni düzenlemen yeterli.
+Tarayıcıda http://127.0.0.1:8000 adresini aç.
